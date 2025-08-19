@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Click Speed Game</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background: linear-gradient(to bottom, #a2d9ff, #ffffff);
+        margin: 0;
+        padding: 0;
+    }
+    h1 {
+        margin-top: 30px;
+        color: #333;
+    }
+    #gameArea {
+        margin-top: 50px;
+    }
+    button {
+        padding: 15px 30px;
+        font-size: 18px;
+        background-color: #ff6f61;
+        border: none;
+        border-radius: 8px;
+        color: white;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+    button:hover {
+        background-color: #ff4c3b;
+    }
+    #score {
+        font-size: 20px;
+        margin-top: 20px;
+    }
+</style>
+</head>
+<body>
+
+<h1>Click Speed Game 🎯</h1>
+<p>Click the button as many times as you can in <b>10 seconds</b>!</p>
+
+<div id="gameArea">
+    <button id="clickBtn" disabled>Click Me!</button>
+    <p id="score">Score: 0</p>
+    <p id="timer">Time Left: 10s</p>
+    <button id="startBtn">Start Game</button>
+</div>
+
+<script>
+    let score = 0;
+    let timeLeft = 10;
+    let timerInterval;
+
+    const clickBtn = document.getElementById('clickBtn');
+    const startBtn = document.getElementById('startBtn');
+    const scoreDisplay = document.getElementById('score');
+    const timerDisplay = document.getElementById('timer');
+
+    clickBtn.addEventListener('click', () => {
+        score++;
+        scoreDisplay.textContent = "Score: " + score;
+    });
+
+    startBtn.addEventListener('click', () => {
+        score = 0;
+        timeLeft = 10;
+        scoreDisplay.textContent = "Score: 0";
+        timerDisplay.textContent = "Time Left: 10s";
+        clickBtn.disabled = false;
+        startBtn.disabled = true;
+
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            timerDisplay.textContent = "Time Left: " + timeLeft + "s";
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                clickBtn.disabled = true;
+                startBtn.disabled = false;
+                alert("Game Over! Your score is: " + score);
+            }
+        }, 1000);
+    });
+</script>
+
+</body>
+</html>
